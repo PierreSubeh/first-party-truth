@@ -1,0 +1,615 @@
+:root {
+  --paper: #faf9f6;
+  --paper-raised: #ffffff;
+  --ink: #171512;
+  --ink-soft: #5c5751;
+  --ink-faint: #8a847b;
+  --hairline: #e5e1d8;
+  --hairline-dark: #cfc9bd;
+  --accent: #a42b22;
+  --accent-deep: #7c1f19;
+  --accent-wash: #f6ece9;
+  --ok: #1e6b40;
+  --warn: #8a6d1f;
+  --mono: var(--font-mono), 'SF Mono', 'Menlo', monospace;
+  --serif: var(--font-serif), Georgia, serif;
+  --sans: var(--font-sans), -apple-system, 'Helvetica Neue', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- header ---------- */
+.site-header {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.wordmark {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.wordmark span { color: var(--accent); }
+.site-nav { display: flex; gap: 28px; }
+.site-nav a {
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.site-nav a:hover { color: var(--accent); }
+
+/* ---------- typography ---------- */
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 20px;
+}
+h1.display {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(38px, 5.4vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  max-width: 900px;
+}
+.lede {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin-top: 26px;
+}
+h2.section-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 720px;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  display: block;
+  margin-bottom: 14px;
+}
+
+/* ---------- sections ---------- */
+.hero { padding: 96px 0 84px; border-bottom: 1px solid var(--hairline); }
+section.band { padding: 84px 0; border-bottom: 1px solid var(--hairline); }
+section.band.tint { background: var(--paper-raised); }
+
+/* ---------- buttons ---------- */
+.btn-row { display: flex; gap: 14px; margin-top: 38px; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 14px 26px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+
+/* ---------- grids and cards ---------- */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); margin-top: 48px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); margin-top: 48px; }
+@media (max-width: 800px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+.cell { background: var(--paper); padding: 34px 30px; }
+.cell.raised { background: var(--paper-raised); }
+.cell .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 16px;
+}
+.cell h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; margin-bottom: 10px; letter-spacing: -0.01em; }
+.cell p { color: var(--ink-soft); font-size: 15px; }
+
+/* ---------- code ---------- */
+pre.code {
+  background: #1c1a17;
+  color: #e8e4dc;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 28px;
+  overflow-x: auto;
+  margin-top: 32px;
+}
+pre.code .k { color: #d4a373; }
+pre.code .s { color: #a3b899; }
+pre.code .c { color: #8a847b; }
+code.inline {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+  padding: 2px 6px;
+}
+
+/* ---------- spec document ---------- */
+.spec-doc { padding: 72px 0 120px; }
+.spec-doc h1 { font-family: var(--serif); font-weight: 500; font-size: 40px; letter-spacing: -0.01em; margin-bottom: 8px; }
+.spec-meta { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); margin-bottom: 56px; }
+.spec-doc h2 { font-family: var(--serif); font-weight: 500; font-size: 27px; margin: 64px 0 18px; letter-spacing: -0.01em; }
+.spec-doc h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 40px 0 12px; }
+.spec-doc p { margin: 14px 0; color: #2e2b27; }
+.spec-doc ul, .spec-doc ol { margin: 14px 0 14px 26px; color: #2e2b27; }
+.spec-doc li { margin: 7px 0; }
+.spec-doc .rule {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-wash);
+  padding: 18px 22px;
+  margin: 24px 0;
+  font-size: 15px;
+}
+.spec-doc table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 14.5px; }
+.spec-doc th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; text-align: left; color: var(--ink-faint); border-bottom: 1px solid var(--hairline-dark); padding: 10px 14px 10px 0; }
+.spec-doc td { border-bottom: 1px solid var(--hairline); padding: 12px 14px 12px 0; vertical-align: top; }
+.spec-doc td:first-child { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+
+/* ---------- forms ---------- */
+.field { margin-bottom: 26px; }
+.field label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.field .hint { font-size: 13px; color: var(--ink-faint); margin-top: 6px; }
+.field input[type='text'],
+.field input[type='url'],
+.field input[type='date'],
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 15px;
+  padding: 13px 14px;
+  border: 1px solid var(--hairline-dark);
+  background: var(--paper-raised);
+  color: var(--ink);
+  outline: none;
+}
+.field textarea { font-family: var(--mono); font-size: 13.5px; line-height: 1.6; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.char-count { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
+.char-count.over { color: var(--accent); }
+
+/* ---------- validation output ---------- */
+.issue { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+.issue .path { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+.issue.error { border-left: 3px solid var(--accent); }
+.issue.warning { border-left: 3px solid var(--warn); }
+.verdict {
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 16px 20px;
+  margin-top: 28px;
+}
+.verdict.pass { background: #ecf3ee; color: var(--ok); border: 1px solid #c6dccf; }
+.verdict.fail { background: var(--accent-wash); color: var(--accent-deep); border: 1px solid #e4c7c2; }
+
+/* ---------- registry ---------- */
+.registry-row { border-bottom: 1px solid var(--hairline); padding: 26px 0; }
+.registry-row .meta { font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+.registry-row .claim { color: var(--ink-soft); font-size: 15px; }
+.registry-row .claim s { text-decoration-color: var(--accent); }
+.registry-row .corr { font-size: 16.5px; margin-top: 8px; }
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border: 1px solid var(--hairline-dark);
+  color: var(--ink-soft);
+}
+.pill.false { border-color: var(--accent); color: var(--accent); }
+.pill.verified { border-color: var(--ok); color: var(--ok); }
+
+/* ---------- footer ---------- */
+.site-footer { padding: 72px 0 96px; }
+.site-footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+@media (max-width: 800px) { .site-footer .cols { grid-template-columns: 1fr; } }
+.site-footer h4 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); margin-bottom: 16px; }
+.site-footer a { color: var(--ink-soft); text-decoration: none; display: block; margin: 8px 0; font-size: 14.5px; }
+.site-footer a:hover { color: var(--accent); }
+.site-footer .made {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+.site-footer .made a { display: inline; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- utility ---------- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+.stat-mono { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+.divider-dot { color: var(--hairline-dark); }
+
+/* ============================================================
+   HUB IDENTITY: the institution.
+   The three specs are documents; this is the body that keeps them.
+   Visual key: engraved plaque, blueprint grid, seal, instrument.
+   ============================================================ */
+
+:root {
+  --slate: #23303a;
+  --slate-deep: #17222a;
+  --brass: #9a7b3f;
+  --plaque: #eceae4;
+}
+
+/* Blueprint grid ground, extremely faint, only behind the hero */
+.institution-hero {
+  position: relative;
+  padding: 104px 0 92px;
+  border-bottom: 1px solid var(--hairline);
+  background-image:
+    linear-gradient(to right, rgba(35, 48, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 48, 58, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.institution-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, var(--paper) 100%);
+  pointer-events: none;
+}
+.institution-hero > * { position: relative; z-index: 1; }
+
+/* The seal: a CSS-only engraved mark used as the project's device */
+.seal {
+  width: 118px;
+  height: 118px;
+  border: 2px solid var(--slate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  background: var(--paper);
+}
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--hairline-dark);
+}
+.seal .seal-mark {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--slate);
+  letter-spacing: -0.03em;
+}
+.seal .seal-year {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--ink-faint);
+  margin-top: 7px;
+}
+
+/* Engraved plaque: the hub's signature block */
+.plaque {
+  background: var(--plaque);
+  border-top: 3px solid var(--slate);
+  border-bottom: 1px solid var(--hairline-dark);
+  padding: 30px 34px;
+}
+.plaque .plaque-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--slate);
+  display: block;
+  margin-bottom: 12px;
+}
+.plaque .plaque-text {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Instrument panel: the scanner reads as a measuring device */
+.instrument {
+  border: 1px solid var(--slate);
+  background: var(--paper-raised);
+}
+.instrument .instrument-head {
+  background: var(--slate);
+  color: var(--plaque);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.instrument .instrument-body { padding: 26px 20px 22px; }
+.instrument-input {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 15px;
+  padding: 15px 16px;
+  border: 1px solid var(--hairline-dark);
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+}
+.instrument-input:focus { border-color: var(--slate); box-shadow: inset 0 -2px 0 var(--brass); }
+
+/* Readout rows: results as gauge lines, not cards */
+.readout {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 20px;
+  align-items: start;
+  padding: 20px;
+  border-top: 1px solid var(--hairline);
+}
+.readout:first-child { border-top: none; }
+@media (max-width: 720px) { .readout { grid-template-columns: 1fr; gap: 10px; } }
+.readout .r-spec { font-family: var(--mono); font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.readout .r-spec small { display: block; font-weight: 400; color: var(--ink-faint); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+.readout .r-detail { font-size: 14.5px; color: var(--ink-soft); }
+.readout .r-mark {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border: 1px solid var(--hairline-dark);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.readout .r-mark.pass { border-color: var(--ok); color: var(--ok); }
+.readout .r-mark.fail { border-color: var(--accent); color: var(--accent); }
+.readout .r-mark.na { border-color: var(--hairline-dark); color: var(--ink-faint); }
+
+/* Register: the three standards as catalogue entries with brass folio */
+.register-entry {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 26px;
+  padding: 34px 0;
+  border-top: 1px solid var(--hairline-dark);
+  align-items: start;
+}
+@media (max-width: 720px) { .register-entry { grid-template-columns: 1fr; gap: 12px; } }
+.register-entry .folio {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  padding-top: 6px;
+}
+.register-entry h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 27px;
+  letter-spacing: -0.012em;
+  margin-bottom: 4px;
+}
+.register-entry .std-file {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+}
+.register-entry p { color: var(--ink-soft); font-size: 15.5px; max-width: 620px; }
+.register-entry .entry-links { margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
+.register-entry .entry-links a {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline-dark);
+  padding-bottom: 2px;
+}
+.register-entry .entry-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Charter: principles as numbered articles of an institution */
+.charter-article {
+  padding: 26px 0;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 26px;
+}
+@media (max-width: 720px) { .charter-article { grid-template-columns: 1fr; gap: 8px; } }
+.charter-article .art-no {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding-top: 3px;
+}
+.charter-article h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin-bottom: 7px; }
+.charter-article p { color: var(--ink-soft); font-size: 15px; max-width: 640px; }
+
+/* FAQ */
+.faq-item { padding: 26px 0; border-top: 1px solid var(--hairline); }
+.faq-item h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; margin-bottom: 9px; letter-spacing: -0.01em; }
+.faq-item p { color: var(--ink-soft); font-size: 15.5px; max-width: 720px; }
+
+/* For machines strip */
+.machines {
+  border-top: 3px solid var(--slate);
+  background: var(--slate-deep);
+  color: var(--plaque);
+  padding: 40px 0;
+}
+.machines .m-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8fa3b0;
+  display: block;
+  margin-bottom: 14px;
+}
+.machines p { font-size: 15.5px; color: #cfd8de; max-width: 720px; }
+.machines .m-links { margin-top: 18px; display: flex; gap: 22px; flex-wrap: wrap; }
+.machines .m-links a {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--plaque);
+  text-decoration: none;
+  border-bottom: 1px solid #46545e;
+  padding-bottom: 3px;
+}
+.machines .m-links a:hover { border-color: var(--brass); color: #fff; }
+
+/* Header: institutional bar */
+.site-header { border-bottom: 1px solid var(--hairline-dark); }
+.site-header::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--slate);
+}
+.wordmark { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
+.wordmark span { color: var(--accent); }
+
+/* Focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 2px;
+}
+
+
+/* ============================================================
+   GLITCH FIXES
+   Grid and flex children default to min-width auto, so a wide
+   child (a code block, a long unbroken token) expands its track
+   instead of scrolling inside it. That is what pushed narrow
+   screens into horizontal overflow. Allowing tracks to shrink
+   lets overflow-x on the child do its job.
+   ============================================================ */
+
+.btn-row > *,
+.charter-article > *,
+.grid-2 > *,
+.grid-3 > *,
+.instrument > *,
+.issue > *,
+.machines > *,
+.readout > *,
+.register-entry > *,
+.registry-row > *,
+.seal > *,
+.site-footer > *,
+.site-header > *,
+.site-nav > *,
+.two-col > * {
+  min-width: 0;
+}
+
+pre, pre.code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+img, svg, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Long unbroken strings (URLs, hashes) must wrap rather than widen the page */
+p, li, td, dd, .lede, .r-detail, .claim, .corr, .hint {
+  overflow-wrap: anywhere;
+}
+
+/* Wide specification tables scroll within themselves on small screens */
+@media (max-width: 720px) {
+  .spec-doc table {
+    display: block;
+    overflow-x: auto;
+    white-space: normal;
+  }
+}
+
+/* Nothing may push the document sideways */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* The header was a fixed height single row, so five or six nav items ran off
+   the side of a phone. It wraps and grows on small screens now. */
+@media (max-width: 760px) {
+  .site-header .inner {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 24px;
+  }
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .site-nav a {
+    font-size: 12px;
+  }
+}

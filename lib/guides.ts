@@ -49,7 +49,7 @@ export const GUIDES: GuideMeta[] = [
     title: 'React SEO: How to Make a React or Vite App Readable to Google and AI Crawlers',
     h1: 'React SEO: How to Make a React or Vite App Readable to Google and AI Crawlers',
     description:
-      'Why a default React and Vite single page app ships an empty HTML shell, and the prerendering, static generation and routing fixes that work, including prompts for Replit Agent and Bolt.',
+      'Why a default React and Vite single page app ships an empty HTML shell, and the prerendering, server rendering and routing fixes that work, including a prompt for Replit Agent, Bolt or any coding agent.',
     blurb: 'Prerendering, static generation and the hash routing trap in React, Vite, Replit and Bolt apps.',
     datePublished: GUIDE_DATE,
     dateModified: GUIDE_DATE,
@@ -127,7 +127,7 @@ export const GUIDES: GuideMeta[] = [
     h1: 'Framer SEO: What Framer Handles and What You Still Need to Check',
     description:
       'A practical Framer SEO checklist from Framer\'s own help center: page settings, custom domains, sitemap and robots.txt, hidden overlay content, redirects and Search Console.',
-    blurb: 'Framer publishes crawlable HTML, but settings, overlays and domains still trip sites up.',
+    blurb: 'Framer handles sitemaps and canonicals, but page settings, overlays and domains still trip sites up.',
     datePublished: GUIDE_DATE,
     dateModified: GUIDE_DATE,
     related: ['website-not-showing-up-on-google', 'crawled-currently-not-indexed', 'how-to-rank-in-chatgpt'],

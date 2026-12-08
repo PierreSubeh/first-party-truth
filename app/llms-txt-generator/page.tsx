@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Does llms.txt help SEO or rankings?',
-    a: 'Google\'s guidance on AI Overviews and AI Mode says site owners do not need to create new machine readable files, AI text files or special markup to appear in those features, and nothing in Google\'s documentation ties llms.txt to rankings. Lovable\'s SEO documentation also says an llms.txt is not required for AI search visibility. Treat it as a convenience for agents, not a ranking lever.',
+    a: 'No, as far as anyone has confirmed. Google\'s guide to generative AI features in Search says you do not need machine readable files, AI text files or Markdown to appear in Google Search, and that an llms.txt file will neither harm nor help your visibility or rankings because Google Search ignores it. Lovable\'s SEO documentation also says an llms.txt is not required for AI search visibility. Treat it as an optional convenience for agents, not a ranking lever.',
   },
   {
     q: 'Does ChatGPT read llms.txt?',
-    a: 'OpenAI\'s crawler documentation describes GPTBot, OAI-SearchBot and ChatGPT-User and how robots.txt controls them. It does not say that any of them read llms.txt. The same is true of the crawler documentation from Anthropic, Perplexity, Google and Apple, as checked in September 2026. An agent browsing on a user\'s behalf may still open the file if it looks for one.',
+    a: 'OpenAI\'s crawler documentation describes GPTBot, OAI-SearchBot and ChatGPT-User and how robots.txt controls them. It does not say that any of them read llms.txt. The same is true of the crawler documentation from Anthropic, Perplexity, Google and Apple, as checked in December 2026. An agent browsing on a user\'s behalf may still open the file if it looks for one.',
   },
   {
     q: 'Where do I put llms.txt?',
@@ -63,16 +63,17 @@ export default function LlmsTxtPage() {
 
       <section className="institution-hero" style={{ paddingBottom: 56 }}>
         <div className="wrap">
-          <span className="kicker">Free tool · Follows the llmstxt.org format · Last checked September 2026</span>
+          <span className="kicker">Free tool · Follows the llmstxt.org format · Last checked December 2026</span>
           <h1 className="display">llms.txt generator: draft the file from your sitemap</h1>
           <p className="lede">
             Enter a domain and the generator reads your sitemap, collects each page&apos;s title and description, and drafts
             an llms.txt in the proposed format. Or paste the URLs you want listed.
           </p>
           <p className="honest-note">
-            Read this first. None of the crawler documentation published by OpenAI, Anthropic, Perplexity, Google or Apple
-            says their crawlers read llms.txt, and it does not change Google rankings. It can help coding agents and
-            assistants that look for it. If your goal is being readable to AI crawlers, the{' '}
+            Read this first. No major search or answer engine has confirmed that it reads llms.txt. Google says Google
+            Search ignores the file, and the crawler documentation from OpenAI, Anthropic, Perplexity and Apple does not
+            mention it. It is cheap to add and harmless, so treat it as optional: it can help coding agents and assistants
+            that look for it, and nothing more is promised. If your goal is being readable to AI crawlers, the{' '}
             <a href="/ai-visibility-checker" style={{ color: 'var(--accent)' }}>
               AI visibility checker
             </a>{' '}
@@ -91,7 +92,7 @@ export default function LlmsTxtPage() {
         <div className="wrap-narrow spec-doc" style={{ padding: 0 }}>
           <h2 style={{ marginTop: 0 }}>What llms.txt is</h2>
           <p>
-            llms.txt is a proposal, first published by Jeremy Howard in September 2024 at llmstxt.org, for a Markdown file
+            llms.txt is a proposal, published by Jeremy Howard in September 2024 at llmstxt.org, for a Markdown file
             at <code>/llms.txt</code> that gives language models and agents a short, curated map of a site. The only
             required part is an H1 with the site or project name. After that come an optional blockquote summary, optional
             notes, and sections headed with H2 that list links in the form <code>[name](url): notes</code>. A section named
@@ -159,14 +160,15 @@ export default function LlmsTxtPage() {
 
           <h2>Who uses llms.txt today</h2>
           <p>
-            The clearest use is software documentation. OpenAI, Anthropic, Perplexity and Google publish llms.txt files for
-            their developer docs, and coding agents follow those files to find API references. Documentation platforms can
+            The clearest use is software documentation. OpenAI, Anthropic and Perplexity publish llms.txt files for their
+            developer docs, as do Google&apos;s Gemini API docs, and coding agents follow those files to find API references. Documentation platforms can
             generate one automatically. Chrome&apos;s Lighthouse has an llms.txt audit in its agentic browsing checks, and it
             treats a missing file as not applicable because the file is optional.
           </p>
           <p>
-            For a business website, an llms.txt is cheap to publish and harmless. Just do not expect it to change what
-            search engines index or what AI assistants say about you.
+            For a business website, an llms.txt is cheap to publish and harmless, so add it if you like and treat it as
+            optional. Just do not expect it to change what search engines index or what AI assistants say about you.
+            Spend the effort first on server rendered HTML and a robots.txt that lets the crawlers you want in.
           </p>
 
           <h2>How to publish the file</h2>
@@ -202,7 +204,7 @@ export default function LlmsTxtPage() {
               <a href="https://docs.lovable.dev/features/seo-aeo" rel="noopener">Optimize your app for SEO and AI search, Lovable documentation</a>
             </li>
             <li>
-              <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">AI features and your website, Google Search Central</a>
+              <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google&apos;s guide to optimizing for generative AI features on Google Search, Google Search Central</a>
             </li>
             <li>
               <a href="https://developers.openai.com/api/docs/bots" rel="noopener">Overview of OpenAI crawlers</a>

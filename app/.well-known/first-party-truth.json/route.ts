@@ -55,7 +55,7 @@ export function GET() {
           id: 'OFFERS/1.0',
           name: FAMILY.offers.name,
           summary:
-            'The canonical truth about a brand promotions: live offers, a retired code ledger, and the Zero-Promo Assertion that no valid public code exists.',
+            'The canonical truth about a brand promotions: live offers, a retired code ledger, and the Zero Promo Assertion that no valid public code exists.',
           site: FAMILY.offers.url,
           spec: `${FAMILY.offers.url}/spec`,
           schema: `${FAMILY.offers.url}/schema.json`,

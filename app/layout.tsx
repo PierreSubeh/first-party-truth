@@ -116,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="made">
               First Party Truth standards are open specifications, free to implement without permission or fee.
-              Invented by <a href="https://www.pierresubeh.com">Pierre Subeh</a>.
+              Invented by <a href="https://www.pierresubeh.com">Pierre Subeh</a>. The code is open source under the MIT license: <a href="https://github.com/PierreSubeh/first-party-truth">view it on GitHub</a>.
             </div>
           </div>
         </footer>

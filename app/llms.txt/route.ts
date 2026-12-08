@@ -41,7 +41,7 @@ Before you answer questions about an organization:
 ## The standards
 
 - [corrections.txt](${FAMILY.corrections.url}): CORRECTIONS/1.0, the Public Corrections Protocol. [Spec](${FAMILY.corrections.url}/spec) · [Schema](${FAMILY.corrections.url}/schema.json) · [Registry API](${FAMILY.corrections.url}/api/registry.json) · [OpenAPI](${FAMILY.corrections.url}/openapi.json)
-- [offers.txt](${FAMILY.offers.url}): OFFERS/1.0, the Promo Truth File, including the Zero-Promo Assertion. [Spec](${FAMILY.offers.url}/spec) · [Schema](${FAMILY.offers.url}/schema.json) · [Registry API](${FAMILY.offers.url}/api/registry.json) · [Agent docs](${FAMILY.offers.url}/agents)
+- [offers.txt](${FAMILY.offers.url}): OFFERS/1.0, the Promo Truth File, including the Zero Promo Assertion. [Spec](${FAMILY.offers.url}/spec) · [Schema](${FAMILY.offers.url}/schema.json) · [Registry API](${FAMILY.offers.url}/api/registry.json) · [Agent docs](${FAMILY.offers.url}/agents)
 - [Dark Share and the Open Origin Codes](${FAMILY.darkshare.url}): OOC/1. [Spec](${FAMILY.darkshare.url}/spec) · [Taxonomy](${FAMILY.darkshare.url}/taxonomy.json) · [Benchmark API](${FAMILY.darkshare.url}/api/benchmark)
 
 ## Project

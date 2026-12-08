@@ -201,7 +201,7 @@ export default function Home() {
                 <div className="std-file">OFFERS/1.0 · /.well-known/offers.json · /offers</div>
                 <p>
                   The canonical truth about your promotions: live offers with real expiry dates, a ledger of dead
-                  codes that debunks the ones circulating falsely, and the Zero-Promo Assertion, a machine
+                  codes that debunks the ones circulating falsely, and the Zero Promo Assertion, a machine
                   readable way for a brand to state that no public discount code exists.
                 </p>
                 <div className="entry-links">

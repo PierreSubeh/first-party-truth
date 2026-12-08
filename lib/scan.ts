@@ -1,8 +1,13 @@
-// Shared domain scan logic. Used by the /api/scan route and the MCP scan_domain tool.
+// Shared domain scan logic. Used by the /api/scan route and the MCP scan_domain,
+// get_offers and get_corrections tools. Every outbound request goes through
+// safeFetch, which refuses private, loopback, link local and metadata
+// addresses on every hop, including redirects.
 import { SITE_URL } from './site';
+import { safeFetch, assertPublicHost, BlockedTargetError } from './safe-fetch';
 
 export const DOMAIN_PATTERN = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
 const UA = `First Party Truth scanner (+${SITE_URL})`;
+const SCAN_TIMEOUT_MS = 5000;
 
 export function normalizeDomain(raw: string | null | undefined): string | null {
   const domain = raw?.toLowerCase().trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
@@ -10,28 +15,34 @@ export function normalizeDomain(raw: string | null | undefined): string | null {
   return domain;
 }
 
-export async function fetchJson(url: string): Promise<{ ok: boolean; status: number; json?: unknown }> {
+/** True when the hostname resolves to a private, loopback, link local or other non public address. */
+export async function isBlockedHost(domain: string): Promise<boolean> {
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(5000), headers: { 'User-Agent': UA }, redirect: 'follow' });
-    if (!res.ok) return { ok: false, status: res.status };
-    const text = await res.text();
-    try {
-      return { ok: true, status: res.status, json: JSON.parse(text) };
-    } catch {
-      return { ok: false, status: res.status };
-    }
+    await assertPublicHost(domain);
+    return false;
+  } catch (err) {
+    // DNS failures are not a policy refusal; the fetches will simply fail.
+    return err instanceof BlockedTargetError;
+  }
+}
+
+export async function fetchJson(url: string): Promise<{ ok: boolean; status: number; json?: unknown }> {
+  const res = await safeFetch(url, {
+    userAgent: UA,
+    accept: 'application/json,text/plain;q=0.9,*/*;q=0.5',
+    timeoutMs: SCAN_TIMEOUT_MS,
+  });
+  if (!res.ok || res.truncated) return { ok: false, status: res.status };
+  try {
+    return { ok: true, status: res.status, json: JSON.parse(res.body) };
   } catch {
-    return { ok: false, status: 0 };
+    return { ok: false, status: res.status };
   }
 }
 
 async function pageStatus(url: string): Promise<number> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(5000), headers: { 'User-Agent': UA }, redirect: 'follow' });
-    return res.status;
-  } catch {
-    return 0;
-  }
+  const res = await safeFetch(url, { userAgent: UA, timeoutMs: SCAN_TIMEOUT_MS, headOnly: true });
+  return res.status;
 }
 
 export interface ScanResult {
@@ -58,6 +69,9 @@ export interface ScanResult {
 }
 
 export async function scanDomain(domain: string): Promise<ScanResult> {
+  if (await isBlockedHost(domain)) {
+    throw new BlockedTargetError(`${domain} resolves to a private or internal network address.`);
+  }
   const [corrWellKnown, corrRoot, corrPage, offersWellKnown, offersTxt, offersPage] = await Promise.all([
     fetchJson(`https://${domain}/.well-known/corrections.json`),
     fetchJson(`https://${domain}/corrections.json`),

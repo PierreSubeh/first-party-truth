@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { normalizeDomain } from '@/lib/scan';
 import { clientIp, rateLimit, createTtlCache, TEN_MINUTES_MS } from '@/lib/limits';
-import { buildFromDomain, buildFromUrls, type LlmsResult } from '@/lib/llms-txt';
+import { buildFromDomain, buildFromUrls, LlmsInputError, type LlmsResult } from '@/lib/llms-txt';
 import { BlockedTargetError } from '@/lib/safe-fetch';
 
 export const runtime = 'nodejs';
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
     const result = await buildFromUrls((urls as string[]).slice(0, 200));
     return NextResponse.json(result, { headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   } catch (err) {
-    return fail(errorMessage(err), err instanceof BlockedTargetError ? 400 : 422);
+    return fail(errorMessage(err), err instanceof BlockedTargetError || err instanceof LlmsInputError ? 400 : 422);
   }
 }
 

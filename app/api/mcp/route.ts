@@ -2,7 +2,7 @@
 // Stateless streamable HTTP: assistants add this as a tool server at /api/mcp.
 import { createMcpHandler } from 'mcp-handler';
 import { z } from 'zod';
-import { normalizeDomain, scanDomain, fetchJson } from '@/lib/scan';
+import { normalizeDomain, scanDomain, fetchJson, isBlockedHost } from '@/lib/scan';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { preflightFor } from '@/lib/preflight-service';
 import { clientIp, rateLimit } from '@/lib/limits';
@@ -32,6 +32,8 @@ const OOC_CODES = [
   'OC-OTHER',
 ] as const;
 
+const BLOCKED_MESSAGE = 'That hostname resolves to a private or internal network address. Only public websites can be read.';
+
 const DARK_CODES = new Set(['OC-WOM', 'OC-CHAT', 'OC-AI', 'OC-POD', 'OC-PRESS', 'OC-STORE', 'OC-EVENT']);
 
 function text(value: unknown) {
@@ -54,7 +56,7 @@ const handler = createMcpHandler(
     server.registerTool(
       'preflight',
       {
-        title: 'AGENT-READY preflight: can crawlers read this site without JavaScript?',
+        title: 'Preflight: can crawlers read this site without JavaScript?',
         description:
           'Fetches a deployed site without executing JavaScript, with an honest FirstPartyTruth-Check user agent, and grades technical readability for crawlers that do not render JavaScript: text present in the HTML, real anchor links versus hash routes and script navigation, builder default titles, noindex leftovers, Vercel Deployment Protection and bot challenge pages, canonical sanity including the preview URL trap, per bot robots.txt access for AI search, answer and training crawlers, sitemap validity with up to 3 sampled inner pages, and structured data. Returns verdict ready, not-ready, or refused (verdict_label gives the human wording: Readable, Needs fixes, Not readable yet), every check with a plain English fix and a guide link, and the exact text the fetch received. Requests do not come from any AI vendor IP range, so platforms that serve prerendered HTML only to verified crawlers can look emptier here than to real crawlers; confirm with Google Search Console URL Inspection. This tool checks readability only; it submits nothing and cannot promise indexing or inclusion in any AI product. Results are cached for 10 minutes per domain.',
         inputSchema: z.object({
@@ -88,6 +90,7 @@ const handler = createMcpHandler(
         try {
           const clean = normalizeDomain(domain);
           if (!clean) return text('Invalid domain. Provide a bare domain, like example.com.');
+          if (await isBlockedHost(clean)) return text(BLOCKED_MESSAGE);
           return text(await scanDomain(clean));
         } catch (err) {
           return text(`Scan failed: ${err instanceof Error ? err.message : 'unknown error'}`);
@@ -108,6 +111,7 @@ const handler = createMcpHandler(
       async ({ domain }) => {
         const clean = normalizeDomain(domain);
         if (!clean) return text('Invalid domain. Provide a bare domain, like example.com.');
+        if (await isBlockedHost(clean)) return text(BLOCKED_MESSAGE);
         try {
           const wellKnown = await fetchJson(`https://${clean}/.well-known/offers.json`);
           const found = wellKnown.ok ? wellKnown : await fetchJson(`https://${clean}/offers.txt`);
@@ -164,6 +168,7 @@ const handler = createMcpHandler(
       async ({ domain }) => {
         const clean = normalizeDomain(domain);
         if (!clean) return text('Invalid domain. Provide a bare domain, like example.com.');
+        if (await isBlockedHost(clean)) return text(BLOCKED_MESSAGE);
         let liveRecords: unknown[] = [];
         let liveFileFound = false;
         try {

@@ -216,9 +216,23 @@ export async function buildFromDomain(domain: string): Promise<LlmsResult> {
   return { site: host, source: 'sitemap', site_name: siteName, summary, pages: all, skipped, notes, llms_txt: renderLlmsTxt(siteName, summary, all) };
 }
 
+/** A request the caller should fix (bad scheme, no usable URLs). */
+export class LlmsInputError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'LlmsInputError';
+  }
+}
+
 export async function buildFromUrls(rawUrls: string[]): Promise<LlmsResult> {
   const urls: string[] = [];
+  let otherScheme = false;
   for (const raw of rawUrls.map((u) => u.trim()).filter(Boolean)) {
+    // An explicit scheme other than http or https (file://, gopher://, ftp://) is refused, never rewritten.
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) && !/^https?:\/\//i.test(raw)) {
+      otherScheme = true;
+      continue;
+    }
     try {
       const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
       if (u.protocol !== 'https:' && u.protocol !== 'http:') continue;
@@ -228,7 +242,9 @@ export async function buildFromUrls(rawUrls: string[]): Promise<LlmsResult> {
       /* skip malformed */
     }
   }
-  if (!urls.length) throw new Error('Paste at least one full URL.');
+  if (!urls.length) {
+    throw new LlmsInputError(otherScheme ? 'Only public http and https URLs can be read.' : 'Paste at least one full URL.');
+  }
   const host = new URL(urls[0]).host;
   const notes: string[] = [];
   const onSite = [...new Set(urls.filter((u) => sameSite(u, host)))];

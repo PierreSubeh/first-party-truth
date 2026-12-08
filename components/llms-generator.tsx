@@ -118,7 +118,7 @@ export default function LlmsGenerator() {
             </div>
           )}
         </form>
-        <div className="instrument-hint">Reads titles and meta descriptions from public pages. Up to 40 pages. Nothing stored.</div>
+        <div className="instrument-hint">Reads titles and meta descriptions from public pages. Up to 40 pages. Results cached 10 minutes, then discarded.</div>
       </div>
       {error ? <div className="instrument-status err">{error}</div> : null}
       <div className="report-section" style={{ borderTop: '1px solid var(--hairline-dark)' }}>

@@ -14,11 +14,18 @@ export function GET() {
       inventor: { name: 'Pierre Subeh', url: 'https://www.pierresubeh.com' },
       established: '2026-07',
       license: 'CC-BY-4.0',
+      api: {
+        openapi: `${SITE_URL}/openapi.json`,
+        preflight: `${SITE_URL}/api/preflight?domain={domain}`,
+        llms_txt: `${SITE_URL}/api/llms-txt?domain={domain}`,
+        scan: `${SITE_URL}/api/scan?domain={domain}`,
+      },
       mcp: {
         transport: 'http',
         url: `${SITE_URL}/api/mcp`,
         documentation: `${SITE_URL}/agents`,
         tools: [
+          'preflight',
           'scan_domain',
           'get_offers',
           'get_corrections',

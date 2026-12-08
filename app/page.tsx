@@ -45,7 +45,7 @@ const FAQ = [
   },
   {
     q: 'Do AI engines actually read these files?',
-    a: 'Honestly, no engine has committed to reading any of them, and the standards are designed on that assumption. Each one works through paths that already exist. The human readable pages are ordinary crawlable pages built to be retrieved for the exact queries where the errors appear, corrections use a structured data vocabulary engines already parse, the registries publish open feeds and APIs, and this hub runs a live MCP server that any AI assistant can connect to today. Consumption is engineered, not requested.',
+    a: 'Honestly, no engine has committed to reading any of them, and the standards are designed on that assumption. Each one works through paths that already exist: the human readable pages are ordinary crawlable pages written for the queries where the errors appear, the registries publish open feeds and APIs, and this hub runs a live MCP server that an AI assistant can connect to today. None of that guarantees that an engine will use them.',
   },
   {
     q: 'Who controls the standards, and what do they cost?',

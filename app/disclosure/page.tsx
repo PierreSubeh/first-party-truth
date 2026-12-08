@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Radical Disclosure',
   description:
-    'The affiliations, interests, and non-goals of the First Party Truth project, stated plainly.',
+    'The affiliations, interests, and promises of the First Party Truth project, stated plainly.',
+  alternates: { canonical: '/disclosure' },
 };
 
 export default function Disclosure() {
@@ -11,7 +12,7 @@ export default function Disclosure() {
     <main className="spec-doc">
       <div className="wrap-narrow">
         <h1>Radical disclosure</h1>
-        <p className="spec-meta">Updated July 2026 · This page states the project's interests plainly, so nobody has to dig for them.</p>
+        <p className="spec-meta">Updated December 2026 · This page states the project's interests plainly, so nobody has to dig for them.</p>
 
         <h2>Who runs this</h2>
         <p>
@@ -34,12 +35,12 @@ export default function Disclosure() {
           <li>The founder does not ghost author records for third parties. Publishers author their own records.</li>
         </ul>
 
-        <h2>Non-goals, stated as promises</h2>
+        <h2>What the project will not do, stated as promises</h2>
         <ul>
           <li>No certification fees, ever. Conformance is free and self declared, verified only by open tooling.</li>
           <li>No pay to play. Placement in registries and studies cannot be bought, by anyone, at any price.</li>
           <li>No data sales. Registry data is public domain; aggregate benchmark data is open access.</li>
-          <li>No advertising on any standards property.</li>
+          <li>No advertising on any standards property, including the free tools and guides on this site.</li>
         </ul>
 
         <h2>Money</h2>

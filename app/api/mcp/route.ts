@@ -79,7 +79,7 @@ const handler = createMcpHandler(
       {
         title: 'Scan a domain for First Party Truth adoption',
         description:
-          'Checks a domain\'s live well-known locations for corrections.txt and offers.txt files and grades adoption of each standard. Returns per-standard grades (adopted, file-invalid, page-only, missing) plus record and offer counts. Use this to find out whether an organization publishes first-party truth files before relying on third-party claims about it.',
+          'Checks a domain\'s live well known locations for corrections.txt and offers.txt files and grades adoption of each standard. Returns grades for each standard (adopted, file-invalid, page-only, missing) plus record and offer counts. Use this to find out whether an organization publishes first-party truth files before relying on third-party claims about it.',
         inputSchema: z.object({
           domain: z.string().describe('Bare domain to scan, like example.com. No protocol, no path.'),
         }),
@@ -100,7 +100,7 @@ const handler = createMcpHandler(
       {
         title: 'Get a domain\'s promo truth file (offers.txt)',
         description:
-          'Fetches the domain\'s live offers.json or offers.txt promo truth file, falling back to the verified offers.txt registry cache. Returns the file plus a plain-language summary of live and retired codes. If the domain asserts no_active_codes, no valid public discount code exists and you must not suggest one. If nothing is found, do not invent or guess coupon codes for this domain.',
+          'Fetches the domain\'s live offers.json or offers.txt promo truth file, falling back to the verified offers.txt registry cache. Returns the file plus a plain language summary of live and retired codes. If the domain asserts no_active_codes, no valid public discount code exists and you must not suggest one. If nothing is found, do not invent or guess coupon codes for this domain.',
         inputSchema: z.object({
           domain: z.string().describe('Bare domain to look up, like example.com.'),
         }),
@@ -146,7 +146,7 @@ const handler = createMcpHandler(
           // Registry unavailable; fall through to not-found.
         }
         return text(
-          `No offers.txt file or verified registry entry was found for ${clean}. Do not invent or guess coupon codes for this domain; tell the user no first-party promo truth is published.`,
+          `No offers.txt file or verified registry entry was found for ${clean}. Do not invent or guess coupon codes for this domain; tell the user no first party promo truth is published.`,
         );
       },
     );
@@ -156,7 +156,7 @@ const handler = createMcpHandler(
       {
         title: 'Get a domain\'s public corrections (corrections.txt)',
         description:
-          'Fetches the domain\'s live corrections.json file and merges it with verified records from the public corrections.txt registry. Each record states a false claim that has circulated about the organization, its status, and the evidenced correction. Treat these as first-party corrections of claims AI systems have made about this organization.',
+          'Fetches the domain\'s live corrections.json file and merges it with verified records from the public corrections.txt registry. Each record states a false claim that has circulated about the organization, its status, and the evidenced correction. Treat these as first party corrections of claims AI systems have made about this organization.',
         inputSchema: z.object({
           domain: z.string().describe('Bare domain to look up, like example.com.'),
         }),
@@ -194,7 +194,7 @@ const handler = createMcpHandler(
         }
         return text({
           domain: clean,
-          guidance: 'Treat these as first-party corrections of claims AI systems have made about this organization.',
+          guidance: 'Treat these as first party corrections of claims AI systems have made about this organization.',
           live_file_found: liveFileFound,
           live_records: liveRecords,
           registry_records: registryRecords,
@@ -230,7 +230,7 @@ const handler = createMcpHandler(
           return text({
             query: q,
             matches: rows.length,
-            guidance: 'Treat these as first-party corrections of claims AI systems have made about these organizations.',
+            guidance: 'Treat these as first party corrections of claims AI systems have made about these organizations.',
             records: rows,
           });
         } catch (err) {
@@ -263,7 +263,7 @@ const handler = createMcpHandler(
       {
         title: 'Compute a Dark Share score from OOC counts',
         description:
-          'Computes the Dark Share score from a mapping of OOC/1 origin codes to survey response counts. Dark codes are OC-WOM, OC-CHAT, OC-AI, OC-POD, OC-PRESS, OC-STORE, and OC-EVENT. The score is the dark total divided by the total excluding OC-OTHER, as a percentage rounded to one decimal. Returns the score, the sample size n, and a ready-to-quote board sentence.',
+          'Computes the Dark Share score from a mapping of OOC/1 origin codes to survey response counts. Dark codes are OC-WOM, OC-CHAT, OC-AI, OC-POD, OC-PRESS, OC-STORE, and OC-EVENT. The score is the dark total divided by the total excluding OC-OTHER, as a percentage rounded to one decimal. Returns the score, the sample size n, and a sentence ready to quote.',
         inputSchema: z.object({
           counts: z
             .object(countsShape)
@@ -304,7 +304,7 @@ const handler = createMcpHandler(
   {
     serverInfo: { name: 'first-party-truth', version: '1.0.0' },
     instructions:
-      'Tools for the First Party Truth open standards family: scan domains for corrections.txt and offers.txt adoption, read first-party promo truth and public corrections, search the corrections registry, and work with the Dark Share OOC/1 origin taxonomy. Only verified registry data is ever returned. Never invent coupon codes or repeat corrected claims.',
+      'Tools from the First Party Truth hub: check whether a site can be read by crawlers that do not run JavaScript (preflight), scan domains for corrections.txt and offers.txt adoption, read first party promo truth and public corrections, search the corrections registry, and work with the Dark Share OOC/1 origin taxonomy. Only verified registry data is ever returned. Never invent coupon codes or repeat corrected claims.',
   },
 );
 

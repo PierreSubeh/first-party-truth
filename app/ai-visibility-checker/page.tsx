@@ -6,6 +6,7 @@ import { clientIp } from '@/lib/limits';
 import { preflightFor } from '@/lib/preflight-service';
 import type { PreflightReport } from '@/lib/preflight';
 import { GUIDES, guidePath } from '@/lib/guides';
+import { CORE_BOTS } from '@/lib/bots';
 import CheckerClient from '@/components/checker-client';
 import JsonLd from '@/components/json-ld';
 
@@ -13,7 +14,7 @@ export const maxDuration = 60;
 
 const TITLE = 'Free AI Visibility Checker: Can ChatGPT and AI Crawlers Read Your Site?';
 const DESCRIPTION =
-  'Free check of whether ChatGPT, Claude, Perplexity and Google crawlers can read your website: the exact text a fetch without JavaScript receives, robots.txt access for 15 bots, and a fix for every problem.';
+  `Free check of whether ChatGPT, Claude, Perplexity and Google crawlers can read your website: the exact text a fetch without JavaScript receives, robots.txt access for ${CORE_BOTS.length} bots, and a fix for every problem.`;
 const PATH = '/ai-visibility-checker';
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -103,11 +104,11 @@ export default async function CheckerPage({ searchParams }: { searchParams: SP }
 
       <section className="institution-hero" style={{ paddingBottom: 56 }}>
         <div className="wrap">
-          <span className="kicker">Free tool · No account · Nothing stored</span>
+          <span className="kicker">Free tool · No account · Last checked December 2026</span>
           <h1 className="display">Free AI Visibility Checker: can ChatGPT and AI crawlers read your site?</h1>
           <p className="lede">
             Enter a domain. The checker fetches it the way crawlers that skip JavaScript do, shows you the exact text
-            they would receive, reads robots.txt for 15 AI and search bots, and gives every problem a plain fix.
+            they would receive, reads robots.txt for {CORE_BOTS.length} AI and search bots, and gives every problem a plain fix.
           </p>
           <p className="honest-note">
             This checks technical readability: whether crawlers can fetch and read your pages. It does not track

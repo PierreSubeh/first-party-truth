@@ -104,7 +104,7 @@ export default function CheckerClient({
           </button>
         </form>
         <div className="instrument-hint">
-          Homepage plus up to 3 sitemap pages · no JavaScript executed · nothing stored · results cached 10 minutes
+          Homepage plus up to 3 sitemap pages · no JavaScript executed · results cached 10 minutes, then discarded
         </div>
       </div>
       {busy ? (

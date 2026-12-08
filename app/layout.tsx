@@ -12,16 +12,16 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'First Party Truth · Open standards for the machine mediated web',
+    default: 'First Party Truth · Free tools, guides and open standards for being read by machines',
     template: '%s · First Party Truth',
   },
   description:
-    'A family of open standards that let organizations publish machine readable truth about themselves: corrections.txt, offers.txt, and the Dark Share measurement standard. Free to implement, forever.',
+    'Free tools and plain guides for getting a website indexed by Google and read by AI crawlers, plus open standards that let organizations publish machine readable truth about themselves: corrections.txt, offers.txt and Dark Share.',
   alternates: { canonical: './' },
   openGraph: {
     title: 'First Party Truth',
     description:
-      'Open standards for the machine mediated web: corrections.txt, offers.txt, Dark Share. Scan any domain, adopt in minutes.',
+      'Free tools and plain guides for getting a website indexed by Google and read by AI crawlers, plus open standards for machine readable first party facts.',
     url: SITE_URL,
     siteName: 'First Party Truth',
     type: 'website',
@@ -37,7 +37,7 @@ const jsonLd = {
       name: 'First Party Truth',
       url: SITE_URL,
       description:
-        'A family of open standards that let organizations publish machine readable truth about themselves: corrections.txt, offers.txt, and the Dark Share measurement standard.',
+        'Free tools and guides for making websites readable to search engines and AI crawlers, and a family of open standards that let organizations publish machine readable truth about themselves: corrections.txt, offers.txt and Dark Share.',
       founder: {
         '@type': 'Person',
         name: 'Pierre Subeh',

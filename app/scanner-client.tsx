@@ -154,7 +154,7 @@ export default function ScannerClient() {
                 borderTop: '1px solid var(--hairline)',
               }}
             >
-              Read {result.domain} at {result.scanned_at}. Live well-known locations only. Nothing is stored.
+              Read {result.domain} at {result.scanned_at}. Live well known locations only. Nothing is stored.
             </div>
           </div>
         ) : null}

@@ -26,7 +26,7 @@ const FAQ = [
   },
   {
     q: 'What is the PerplexityBot user agent?',
-    a: 'Perplexity documents the full PerplexityBot user agent as: Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot). In robots.txt you only need the token PerplexityBot. Perplexity-User is a separate agent for fetches a user asks for, and Perplexity says it generally ignores robots.txt.',
+    a: 'Perplexity documents the full PerplexityBot user agent as: Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot). In robots.txt you only need the token PerplexityBot. Perplexity-User is a separate agent for fetches a user asks for, and Perplexity says it generally ignores robots.txt.',
   },
   {
     q: 'Can I allow AI search but block AI training?',
@@ -34,7 +34,7 @@ const FAQ = [
   },
   {
     q: 'Does blocking Google-Extended remove my site from Google Search or AI Overviews?',
-    a: 'No. Google says Google-Extended does not affect inclusion or ranking in Google Search. AI Overviews and AI Mode are part of Search and are controlled through Googlebot and snippet controls such as nosnippet, not through Google-Extended.',
+    a: 'No. Google says Google-Extended is not a ranking signal and does not affect inclusion in Google Search, so a site that disallows it stays in Search, including AI Overviews and AI Mode. To keep content out of those features, Google points to the Search generative AI control in Search Console, or nosnippet and max-snippet rules on individual pages.',
   },
   {
     q: 'Does robots.txt override Cloudflare or my firewall?',
@@ -69,7 +69,7 @@ export default function RobotsPage() {
 
       <section className="institution-hero" style={{ paddingBottom: 56 }}>
         <div className="wrap">
-          <span className="kicker">Free tool · Sourced from vendor documentation · Last checked September 2026</span>
+          <span className="kicker">Free tool · Sourced from vendor documentation · Last checked December 2026</span>
           <h1 className="display">robots.txt for AI bots: generator and full list of AI crawler user agents</h1>
           <p className="lede">
             Pick a preset or set each bot yourself, copy the file, and read exactly what every AI crawler is for, in the
@@ -119,7 +119,7 @@ export default function RobotsPage() {
             </table>
           </div>
           <p className="stat-mono" style={{ marginTop: 12 }}>
-            Scroll the table sideways on small screens. Descriptions paraphrase each vendor&apos;s page as read in September 2026.
+            Scroll the table sideways on small screens. Descriptions paraphrase each vendor&apos;s page as read in December 2026.
           </p>
         </div>
       </section>
@@ -187,9 +187,10 @@ export default function RobotsPage() {
             robots.txt is read by crawlers that choose to follow it. A CDN or firewall decides before any of that happens.
             Cloudflare has changed its AI crawler defaults more than once: in July 2025 it announced a default of blocking
             AI crawlers, in July 2026 it split its controls into Search, Agent and Training and announced new defaults for
-            domains onboarding from September 15, 2026, and in August 2026 it refined those plans and added a feature that
-            writes your choices into robots.txt. Settings differ per account and date, so check your own dashboard rather
-            than any summary, including this one.
+            domains onboarding from September 15, 2026, in August 2026 it added a feature that writes your choices into
+            robots.txt, and in September 2026 it changed how its Training setting treats Googlebot, Bingbot and Applebot.
+            Its current documentation says new domains start with Allow for Search, Agents and Training. Settings differ
+            per account and date, so check your own dashboard rather than any summary, including this one.
           </p>
           <p>
             The details, with links to Cloudflare&apos;s own posts, are in the guide{' '}

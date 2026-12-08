@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: 'Why does view source on my Lovable site show almost nothing?',
-    a: 'If the app was created before May 13, 2026 (June 22, 2026 on Enterprise plans), it is probably still a React and Vite single page app. Lovable serves prerendered HTML to verified crawlers only, so your browser, curl and most testing tools see the empty app shell. URL Inspection in Google Search Console shows what Google receives. Upgrading the project to TanStack Start gives every visitor full HTML.',
+    a: 'If the app was created before May 13, 2026 (June 22, 2026 on Enterprise plans), it is probably still a React and Vite single page app. For those apps, Lovable serves prerendered HTML to verified crawlers only, so your browser, curl and most testing tools see the empty app shell. URL Inspection in Google Search Console shows what Google receives. Upgrading the project to TanStack Start gives every visitor full HTML.',
   },
   {
     q: 'Do I need an llms.txt file on Lovable?',

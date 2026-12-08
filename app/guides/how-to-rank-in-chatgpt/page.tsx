@@ -42,7 +42,7 @@ export default function Page() {
       minutes={8}
       faqs={FAQS}
       sources={SOURCES}
-      answer="There is no form, API or paid program for submitting a website to ChatGPT, Claude or Perplexity, and no tactic guarantees that an assistant will mention you. What you control is narrower and more useful: let OAI-SearchBot and the other AI search crawlers fetch your pages, put the answer in the HTML because those crawlers do not run JavaScript, stay indexed in ordinary search engines, which OpenAI says ChatGPT search draws on, and be described accurately on the other pages that answer your customers' questions, because those are the pages ChatGPT search reads and cites."
+      answer="There is no form, API or paid program for submitting a website to ChatGPT, Claude or Perplexity, and no tactic guarantees that an assistant will mention you. What you control is narrower and more useful: let OAI-SearchBot and the other AI search crawlers fetch your pages, put the answer in the HTML because those crawlers do not run JavaScript, stay indexed in ordinary search engines, which OpenAI says ChatGPT search draws on, and be described accurately on the other pages that answer your customers' questions, because ChatGPT search reads and cites pages across the web, not only yours."
     >
       <h2>What ranking in ChatGPT actually means</h2>
       <p>

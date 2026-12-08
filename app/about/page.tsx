@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Why the First Party Truth project exists and how it is governed.',
+  description: 'Why the First Party Truth project exists, what its free tools do, and how its open standards are governed.',
+  alternates: { canonical: '/about' },
 };
 
 export default function About() {
@@ -24,15 +25,24 @@ export default function About() {
         <p>
           The heritage is robots.txt, security.txt, and ads.txt: small files with strict semantics that changed
           the web's behavior without asking anyone's permission. First Party Truth applies that pattern to the
-          three places machine mediation hurts most: what is said about you (corrections.txt), what you are
-          offering (offers.txt), and how customers actually found you (Dark Share and the Open Origin Codes).
+          three places where machine mediation causes real problems: what is said about you (corrections.txt), what
+          you are offering (offers.txt), and how customers actually found you (Dark Share and the Open Origin Codes).
+        </p>
+        <h2>The free tools and guides</h2>
+        <p>
+          None of that matters if machines cannot read the site in the first place. So the project also publishes free
+          tools, the <a href="/ai-visibility-checker">AI visibility checker</a>, the{' '}
+          <a href="/llms-txt-generator">llms.txt generator</a> and the{' '}
+          <a href="/robots-txt-ai-bots">robots.txt generator for AI bots</a>, and plain <a href="/guides">guides</a> to
+          getting indexed by Google and read by AI crawlers. The guides cite each vendor&apos;s own documentation. The
+          tools check readability; they cannot promise indexing, ranking or citation, and they say so.
         </p>
 
         <h2>Governance</h2>
         <p>
           Each specification is versioned, published under CC BY 4.0, and free to implement without permission or
           fee. Backwards incompatible changes require a major version. Registry data is public domain. The
-          project seeks co-maintainers per specification and institutional stewards as adoption grows; the
+          project seeks maintainers for each specification and institutional stewards as adoption grows; the
           specifications are written so that any credible standards body could steward them without breaking
           existing adopters.
         </p>

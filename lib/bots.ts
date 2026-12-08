@@ -1,6 +1,6 @@
 // Registry of AI and search crawler user agent tokens.
 // Every description, purpose and robots.txt statement below is taken from the
-// vendor's own documentation, linked in `docs`, as read in September 2026.
+// vendor's own documentation, linked in `docs`, as read in December 2026.
 // Where a vendor publishes no documentation, `docs` is null and we say so.
 
 export type BotPurpose = 'search' | 'user' | 'training';
@@ -113,7 +113,7 @@ export const AI_BOTS: AiBot[] = [
   },
   {
     token: 'PerplexityBot',
-    uaExample: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)',
+    uaExample: 'Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)',
     company: 'Perplexity',
     purpose: 'search',
     purposeLabel: 'AI search',
@@ -125,7 +125,7 @@ export const AI_BOTS: AiBot[] = [
   },
   {
     token: 'Perplexity-User',
-    uaExample: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)',
+    uaExample: 'Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)',
     company: 'Perplexity',
     purpose: 'user',
     purposeLabel: 'Fetch on user request',

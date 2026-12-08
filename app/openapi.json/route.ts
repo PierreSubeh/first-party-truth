@@ -20,7 +20,7 @@ export function GET() {
           summary: 'Check how Google and AI crawlers see a domain',
           operationId: 'preflight',
           description:
-            'Fetches the homepage without running JavaScript, reads robots.txt rules for each major crawler, and checks meta robots, X-Robots-Tag, canonical, title, crawlable links and the XML sitemap. Results are cached for 10 minutes per domain. Nothing is stored beyond that.',
+            'Fetches the homepage without running JavaScript, reads robots.txt rules for each major crawler, and checks meta robots, X-Robots-Tag, canonical, title, crawlable links and the XML sitemap. Results are cached in memory for 10 minutes per domain, then discarded.',
           parameters: [
             { name: 'domain', in: 'query', required: true, schema: { type: 'string' }, example: 'example.com' },
           ],

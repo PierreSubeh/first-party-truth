@@ -259,7 +259,7 @@ code.inline {
 
 /* ---------- footer ---------- */
 .site-footer { padding: 72px 0 96px; }
-.site-footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+.site-footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
 @media (max-width: 800px) { .site-footer .cols { grid-template-columns: 1fr; } }
 .site-footer h4 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); margin-bottom: 16px; }
 .site-footer a { color: var(--ink-soft); text-decoration: none; display: block; margin: 8px 0; font-size: 14.5px; }

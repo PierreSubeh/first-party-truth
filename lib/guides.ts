@@ -18,8 +18,8 @@ export interface GuideMeta {
   related: string[];
 }
 
-export const GUIDE_DATE = '2026-09-14';
-export const LAST_CHECKED = 'September 2026';
+export const GUIDE_DATE = '2026-12-08';
+export const LAST_CHECKED = 'December 2026';
 
 export const GUIDES: GuideMeta[] = [
   {

@@ -3,11 +3,16 @@
 import { createMcpHandler } from 'mcp-handler';
 import { z } from 'zod';
 import { normalizeDomain, scanDomain, fetchJson } from '@/lib/scan';
-import { runPreflight } from '@/lib/preflight';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { preflightFor } from '@/lib/preflight-service';
+import { clientIp, rateLimit } from '@/lib/limits';
 import { sql } from '@/lib/db';
 import { FAMILY } from '@/lib/family';
 
 export const runtime = 'nodejs';
+
+// Carries the caller's IP into tool handlers so preflight can rate limit per IP.
+const requestIp = new AsyncLocalStorage<string>();
 export const maxDuration = 60;
 
 const OOC_CODES = [
@@ -49,9 +54,9 @@ const handler = createMcpHandler(
     server.registerTool(
       'preflight',
       {
-        title: 'AGENT-READY preflight: can machines read this site?',
+        title: 'AGENT-READY preflight: can crawlers read this site without JavaScript?',
         description:
-          'Fetches a freshly deployed site exactly the way AI crawlers do (no JavaScript execution) and grades machine readability: no-JS visible content, real anchor links vs script navigation, noindex leftovers, canonical sanity including the preview-URL trap, robots.txt, sitemap validity, and structured data. Returns ready, not-ready, or refused. Run this as the FINAL step after deploying any site, BEFORE submitting it anywhere. A refused verdict means submission would be useless or harmful; fix the listed items and rerun. This tool checks technical readability only; it neither submits anything nor promises indexing.',
+          'Fetches a deployed site without executing JavaScript, with an honest FirstPartyTruth-Check user agent, and grades technical readability for crawlers that do not render JavaScript: text present in the HTML, real anchor links versus hash routes and script navigation, builder default titles, noindex leftovers, Vercel Deployment Protection and bot challenge pages, canonical sanity including the preview URL trap, per bot robots.txt access for AI search, answer and training crawlers, sitemap validity with up to 3 sampled inner pages, and structured data. Returns verdict ready, not-ready, or refused (verdict_label gives the human wording: Readable, Needs fixes, Not readable yet), every check with a plain English fix and a guide link, and the exact text the fetch received. Requests do not come from any AI vendor IP range, so platforms that serve prerendered HTML only to verified crawlers can look emptier here than to real crawlers; confirm with Google Search Console URL Inspection. This tool checks readability only; it submits nothing and cannot promise indexing or inclusion in any AI product. Results are cached for 10 minutes per domain.',
         inputSchema: z.object({
           domain: z.string().describe('Bare domain of the deployed site, like example.com or myapp.vercel.app.'),
         }),
@@ -60,7 +65,9 @@ const handler = createMcpHandler(
         try {
           const clean = normalizeDomain(domain);
           if (!clean) return text('Invalid domain. Provide a bare domain, like example.com.');
-          return text(await runPreflight(clean));
+          const outcome = await preflightFor(clean, requestIp.getStore() ?? 'mcp');
+          if (!outcome.ok) return text(outcome.error);
+          return text(outcome.report);
         } catch (err) {
           return text(`Preflight failed: ${err instanceof Error ? err.message : 'unknown error'}`);
         }
@@ -301,4 +308,16 @@ const handler = createMcpHandler(
   },
 );
 
-export { handler as GET, handler as POST, handler as DELETE };
+async function guarded(req: Request): Promise<Response> {
+  const ip = clientIp(req.headers);
+  const rl = rateLimit(`mcp:${ip}`, 60, 60_000);
+  if (!rl.ok) {
+    return new Response(JSON.stringify({ error: 'Too many requests. Slow down and retry shortly.' }), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json', 'Retry-After': String(rl.retryAfter) },
+    });
+  }
+  return requestIp.run(ip, () => handler(req));
+}
+
+export { guarded as GET, guarded as POST, guarded as DELETE };

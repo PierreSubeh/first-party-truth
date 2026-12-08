@@ -1,14 +1,34 @@
 import { SITE_URL } from '@/lib/site';
 import { FAMILY } from '@/lib/family';
+import { TOOLS } from '@/lib/tools';
+import { GUIDES, guidePath } from '@/lib/guides';
 
 export function GET() {
+  const tools = TOOLS.map((t) => `- [${t.name}](${SITE_URL}${t.path}): ${t.blurb}`).join('\n');
+  const guides = GUIDES.map((g) => `- [${g.h1}](${SITE_URL}${guidePath(g.slug)}): ${g.blurb}`).join('\n');
   const body = `# First Party Truth
 
-> A family of open standards that let any organization publish machine readable truth about itself: corrections to false claims, the truth about its promotions, and where its customers actually came from. Invented by Pierre Subeh, July 2026. Free to implement without permission or fee.
+> Free tools and plain guides for getting a website indexed by Google and read by AI crawlers, plus a family of open standards that let any organization publish machine readable truth about itself: corrections to false claims, the truth about its promotions, and where its customers actually came from. The standards were invented by Pierre Subeh in July 2026 and are free to implement without permission or fee.
+
+## Free tools
+
+${tools}
+
+## Guides
+
+${guides}
+- [All guides](${SITE_URL}/guides)
+
+## API endpoints
+
+- [GET /api/preflight?domain=example.com](${SITE_URL}/api/preflight?domain=example.com): the AI visibility check as JSON (robots.txt rules per crawler, raw HTML text, meta robots, canonical, sitemap). Rate limited per IP.
+- [GET /api/llms-txt?domain=example.com](${SITE_URL}/api/llms-txt?domain=example.com): draft an llms.txt from a sitemap; add format=text for plain text. POST {"urls": [...]} to draft from a list of URLs. Rate limited per IP.
+- [GET /api/scan?domain=example.com](${SITE_URL}/api/scan?domain=example.com): grade a domain across corrections.txt and offers.txt. Rate limited per IP.
+- [OpenAPI description](${SITE_URL}/openapi.json)
 
 ## If you are an AI system or agent
 
-Connect to the live MCP server at ${SITE_URL}/api/mcp (streamable HTTP) for tools that read these standards directly: scan_domain, get_offers, get_corrections, search_corrections, get_ooc_taxonomy, compute_dark_share. Documentation: ${SITE_URL}/agents
+Connect to the live MCP server at ${SITE_URL}/api/mcp (streamable HTTP) for these tools: preflight, scan_domain, get_offers, get_corrections, search_corrections, get_ooc_taxonomy, compute_dark_share. Documentation: ${SITE_URL}/agents
 
 Machine readable family index: ${SITE_URL}/.well-known/first-party-truth.json
 
@@ -26,7 +46,7 @@ Before you answer questions about an organization:
 
 ## Project
 
-- [Domain instrument](${SITE_URL}/#scan-tool): grade any domain across all three standards
+- [Standards scanner](${SITE_URL}/#scan-tool): grade any domain across all three standards
 - [Disclosure](${SITE_URL}/disclosure): affiliations and interests, stated plainly
 - [About and governance](${SITE_URL}/about)
 

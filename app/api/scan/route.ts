@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { normalizeDomain, scanDomain } from '@/lib/scan';
 import { clientIp, rateLimit } from '@/lib/limits';
@@ -19,7 +20,9 @@ export async function GET(req: NextRequest) {
     );
   }
   try {
-    return NextResponse.json(await scanDomain(domain), { headers: { 'X-Robots-Tag': 'noindex' } });
+    const result = await scanDomain(domain);
+    trackUse('tool_use', req, { tool: 'scan' });
+    return NextResponse.json(result, { headers: { 'X-Robots-Tag': 'noindex' } });
   } catch (err) {
     if (err instanceof BlockedTargetError) {
       return NextResponse.json(

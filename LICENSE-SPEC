@@ -1,0 +1,16 @@
+The specification text in this repository (the spec page and any file under
+spec/ or docs/ that defines the format) is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+You may implement, copy, adapt and republish the specification, including for
+commercial use, as long as you credit "Pierre Subeh, First Party Truth" and
+link to the original. Implementing the format in your own software requires no
+permission and no attribution in that software.
+
+Full license: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Registry data and public feeds served by the live site are dedicated to the
+public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+The application source code is licensed separately under the MIT License (see
+LICENSE).

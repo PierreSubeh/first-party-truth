@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { normalizeDomain } from '@/lib/scan';
 import { clientIp } from '@/lib/limits';
@@ -22,6 +23,7 @@ export async function GET(req: NextRequest) {
       },
     );
   }
+  trackUse('tool_use', req, { tool: 'preflight', verdict: String((outcome.report as { verdict?: unknown }).verdict ?? 'unknown'), cached: outcome.cached });
   return NextResponse.json(outcome.report, {
     headers: {
       // Repeat checks of the same domain within 10 minutes are served from cache.

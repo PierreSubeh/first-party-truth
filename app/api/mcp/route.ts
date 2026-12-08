@@ -1,5 +1,6 @@
 // Remote MCP server for the First Party Truth family.
 // Stateless streamable HTTP: assistants add this as a tool server at /api/mcp.
+import { trackUse } from '@/lib/track';
 import { createMcpHandler } from 'mcp-handler';
 import { z } from 'zod';
 import { normalizeDomain, scanDomain, fetchJson, isBlockedHost } from '@/lib/scan';
@@ -313,6 +314,25 @@ const handler = createMcpHandler(
   },
 );
 
+// Counts MCP sessions by client name and tool calls by tool name. Arguments
+// (domains, codes, counts) are never recorded.
+async function noteMcpUse(req: Request): Promise<void> {
+  if (req.method !== 'POST') return;
+  try {
+    const body: unknown = await req.clone().json();
+    const messages = Array.isArray(body) ? body : [body];
+    for (const m of messages as Array<{ method?: unknown; params?: { name?: unknown; clientInfo?: { name?: unknown } } }>) {
+      if (m?.method === 'tools/call') {
+        trackUse('mcp_call', req, { tool: String(m.params?.name ?? 'unknown').slice(0, 40) });
+      } else if (m?.method === 'initialize') {
+        trackUse('mcp_initialize', req, { mcp_client: String(m.params?.clientInfo?.name ?? 'unknown').slice(0, 40) });
+      }
+    }
+  } catch {
+    // Not JSON, or not a JSON-RPC message: nothing to count.
+  }
+}
+
 async function guarded(req: Request): Promise<Response> {
   const ip = clientIp(req.headers);
   const rl = rateLimit(`mcp:${ip}`, 60, 60_000);
@@ -322,6 +342,7 @@ async function guarded(req: Request): Promise<Response> {
       headers: { 'Content-Type': 'application/json', 'Retry-After': String(rl.retryAfter) },
     });
   }
+  await noteMcpUse(req);
   return requestIp.run(ip, () => handler(req));
 }
 

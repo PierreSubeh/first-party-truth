@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { normalizeDomain } from '@/lib/scan';
 import { clientIp, rateLimit, createTtlCache, TEN_MINUTES_MS } from '@/lib/limits';
@@ -39,6 +40,7 @@ export async function GET(req: NextRequest) {
       return fail(errorMessage(err), err instanceof BlockedTargetError ? 400 : 422);
     }
   }
+  trackUse('tool_use', req, { tool: 'llms_txt', mode: 'domain' });
   const headers = { 'Cache-Control': 'public, max-age=0, s-maxage=600', 'X-Robots-Tag': 'noindex' };
   if (asText) {
     return new NextResponse(result.llms_txt, { headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -61,6 +63,7 @@ export async function POST(req: NextRequest) {
   }
   try {
     const result = await buildFromUrls((urls as string[]).slice(0, 200));
+    trackUse('tool_use', req, { tool: 'llms_txt', mode: 'urls' });
     return NextResponse.json(result, { headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   } catch (err) {
     return fail(errorMessage(err), err instanceof BlockedTargetError || err instanceof LlmsInputError ? 400 : 422);

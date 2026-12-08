@@ -49,6 +49,15 @@ export default function Disclosure() {
           grants, a foundation), this page changes first, before any announcement.
         </p>
 
+        <h2>Measurement and privacy</h2>
+        <p>
+          The four sites count page views and tool uses with Vercel Web Analytics, which sets no cookies and does
+          not store IP addresses. For tools and the MCP server we record only which tool ran, its outcome (for
+          example ready or not ready), and the name an MCP client reports for itself. We never record the domains,
+          URLs or codes you check. Adoption numbers we publish come from these counts and from the public
+          registries, and are reported raw. The source code for all four sites is public, so anyone can confirm this.
+        </p>
+
         <h2>Disputes</h2>
         <p>
           Any organization named in any registry record or published study can dispute it at{' '}
